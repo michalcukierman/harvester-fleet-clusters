@@ -1,0 +1,14 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: setup-harvester-clusters
+  namespace: fleet-local
+spec:
+  branch: main
+  insecureSkipTLSVerify: false
+  paths:
+    - "/pilot"
+  repo: https://github.com/michalcukierman/harvester-fleet-clusters
+  targetNamespace: default
+  targets:
+    - clusterSelector: {}
